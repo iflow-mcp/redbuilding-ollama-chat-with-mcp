@@ -41,13 +41,7 @@ SERPER_API_URL = "https://google.serper.dev/search"
 script_logger.info("Environment variables processed. SERPER_API_URL configured.")
 
 # Create an MCP server instance using FastMCP
-# Note: Remove the explicit transport configuration - FastMCP handles this
-mcp = FastMCP(
-    name="WebSearchServer",
-    version="0.1.0",
-    display_name="Web Search Server (Serper.dev)",
-    description="Provides web search functionality via the Serper.dev API.",
-)
+mcp = FastMCP("WebSearchServer")
 script_logger.info("FastMCP instance created.")
 
 # Register an asynchronous tool for performing web searches
@@ -122,8 +116,9 @@ async def web_search(query: str) -> dict:
 
 script_logger.info("web_search tool defined.")
 
-# For FastMCP, we don't need a main block - the fastmcp CLI handles server startup
-# But keep this for direct execution if needed
+def main():
+    """Main entry point for uvx execution"""
+    mcp.run(transport="stdio")
+
 if __name__ == "__main__":
-    script_logger.info("Note: This FastMCP server should be run using 'fastmcp dev server_search.py' for development.")
-    script_logger.info("If you need to run it directly, consider using the standard MCP server pattern instead.")
+    main()

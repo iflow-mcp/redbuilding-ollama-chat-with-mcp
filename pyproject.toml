@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "iflow-mcp_redbuilding_ollama-chat-with-mcp"
+version = "0.1.0"
+description = "A powerful demonstration of integrating local LLMs with real-time web search, SQL, YouTube transcript analysis, HubSpot actions, and Python data analysis via the Model Context Protocol (MCP)"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "redbuilding"}]
+
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "pymongo",
+    "ollama",
+    "mysql-connector-python",
+    "python-dotenv",
+    "httpx",
+    "mcp",
+    "fastmcp",
+    "requests",
+    "youtube-transcript-api",
+    "pytube",
+    "yt-dlp",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "seaborn",
+]
+
+[project.scripts]
+ollama-chat-mcp = "backend.server_search:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*"]
